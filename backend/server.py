@@ -459,8 +459,15 @@ The database has these collections:
 - line_items: item_id, invoice_id, item, quantity, price
 - payments: payment_id, invoice_id, amount, status, payment_date
 
-Return ONLY a valid MongoDB aggregation pipeline as a Python list. Do not include any explanations.
-Example format: [{"$match": {"status": "Paid"}}, {"$group": {"_id": None, "total": {"$sum": "$total"}}}]"""
+Return ONLY a valid MongoDB aggregation pipeline as a Python list with proper Python syntax.
+Use double quotes for keys and string values.
+Example format: [{"$match": {"status": "Paid"}}, {"$group": {"_id": None, "total": {"$sum": "$total"}}}]
+
+Important:
+- Use None instead of null
+- Use True/False instead of true/false
+- All strings must use double quotes
+- Return ONLY the Python list, no explanations or markdown"""
         
         chat = LlmChat(
             api_key=gemini_key,
